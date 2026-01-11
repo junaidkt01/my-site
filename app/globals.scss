@@ -5,11 +5,19 @@
 @use "./styles/utilities";
 @use "./styles/components";
 
+
 @import "tailwindcss";
+// @tailwind base;
+// @tailwind components;
+// @tailwind utilities;
+
 
 :root {
   --bg-color: #fff;
   --text-color: #111;
+
+  --font-heading: var(--font-brockmann);
+  --font-body: var(--font-plus-jakarta);
 }
 
 [data-theme="dark"] {
@@ -34,11 +42,9 @@ body {
   }
 
   @media (max-width: 768px) {
-    padding: 30px 16px;
+    padding: 30px 24px;
   }
 }
-
-// Home
 
 .home_page {
   .who_we_are_section {
@@ -53,16 +59,39 @@ body {
   }
 
   .home_aboutus_section {
-    // z-index: 999;
-
-    // padding: 110px 90px;
-
     display: flex;
     align-items: center;
     justify-content: space-between;
     background-color: white;
     color: #000000;
     gap: 32px;
+
+    @media (max-width: 1024px) {
+      flex-direction: column;
+      align-items: start;
+      justify-content: start;
+    }
+
+    .home_aboutus_section_titles {
+      flex: 1;
+      gap: 40px;
+      width: 100%;
+
+      @media (max-width: 1024px) {
+        gap: 28px;
+        flex-direction: column;
+        align-items: start;
+        flex: none;
+      }
+    }
+
+    .home_aboutus_section_desc {
+      flex: 1;
+
+      @media (max-width: 1024px) {
+        flex: none;
+      }
+    }
 
     div {
       display: flex;
@@ -71,11 +100,22 @@ body {
   }
 
   .home_services_section {
-    // padding: 110px 90px;
     background-color: white;
     color: #000000;
 
     width: 100%;
+
+    ///////////////// need work //////////
+    background-color: "black";
+    width: 100%;
+    position: sticky;
+    top: 0;
+
+    @media (max-width: 1024px) {
+      position: unset;
+    }
+
+    ///////////////// need work //////////
   }
 }
 
@@ -85,21 +125,6 @@ body {
   gap: 50px;
 }
 
-// .portfolio_page {
-//   padding: 50px 90px;
-// }
-
-// @media (max-width: 1024px) {
-//   .portfolio_page {
-//     padding: 40px 60px;
-//   }
-// }
-
-// @media (max-width: 768px) {
-//   .portfolio_page {
-//     padding: 30px 0px;
-//   }
-// }
 
 h1,
 h2,
@@ -107,7 +132,7 @@ p {
   margin: 0;
 }
 
-// contact and careers page designs start
+
 .contact_careers_page {
   display: flex;
   align-items: start;
@@ -120,7 +145,6 @@ p {
   padding-top: 150px;
 
   .page_contents {
-    // background-color: green;
     width: 100%;
     display: grid;
     gap: 50px;
@@ -133,11 +157,10 @@ p {
       }
 
       .contact_details {
-        // background-color: red;
         width: 100%;
       }
+
       .contact_inputs {
-        // background-color: orange;
         width: 100%;
 
         display: grid;
@@ -146,4 +169,20 @@ p {
     }
   }
 }
-// contact and careers page designs end
+
+
+
+.my-list {
+  list-style-type: disc;
+  list-style-position: outside;
+  padding-left: 1.5rem;
+
+  li {
+    color: #4b5563;
+    line-height: 1.6;
+
+    @media screen and (max-width: 1024px) {
+      text-align: justify;
+    }
+  }
+}

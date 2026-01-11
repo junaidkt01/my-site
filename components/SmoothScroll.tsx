@@ -10,7 +10,7 @@ export default function SmoothScroll({ children }: { children: ReactNode }) {
       duration: 1.2, // scroll speed
       easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), // ease-out
       smoothWheel: true,
-      smoothTouch: false, // turn on for touch devices if you prefer
+      // smoothTouch: false,
     });
 
     function raf(time: number) {

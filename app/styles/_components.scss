@@ -8,12 +8,21 @@
   padding: 0 20px;
   display: flex;
   align-items: center;
-  gap: 100px;
+  gap: 50px;
+
   position: fixed;
   top: 45px;
   left: 50%;
   transform: translateX(-50%);
   z-index: 1400;
+
+
+  transition: all .3s ease-in;
+
+  &:hover {
+    padding: 0 40px;
+    height: 65px;
+  }
 }
 
 @media screen and (max-width: 1080px) {
@@ -32,6 +41,7 @@
   display: flex;
   align-items: center;
   height: 100%;
+  margin-bottom: 10px;
 }
 
 /* Desktop links */
@@ -51,22 +61,26 @@
   color: #ffffff;
   font-size: 16px;
   text-decoration: none;
+
+  transition: all .3s ease-in;
 }
 
 .navlink:hover {
-  color: #3cbbce;
+  color: #3CBBCE;
 }
 
 /* Mobile menu icon */
 .menu_icon {
   display: none;
 }
+
 .menu_icon p {
   font-weight: 400;
   font-size: 14px;
   color: #ffffff;
   margin: 0;
 }
+
 @media screen and (max-width: 1080px) {
   .menu_icon {
     display: block;
@@ -79,14 +93,17 @@
   position: fixed;
   top: 0;
   left: 0;
-  width: 100vw; /* full viewport width */
-  height: 100vh; /* full viewport height */
+  width: 100vw;
+  /* full viewport width */
+  height: 100vh;
+  /* full viewport height */
   background: rgba(0, 0, 0, 0);
   backdrop-filter: none;
   opacity: 0;
   pointer-events: none;
   transition: background 0.3s ease, opacity 0.3s ease, backdrop-filter 0.3s ease;
-  z-index: 999; /* keep this just below your mobile menu (which might be 1000+) */
+  z-index: 999;
+  /* keep this just below your mobile menu (which might be 1000+) */
 }
 
 .menu_overlay.visible {
@@ -111,20 +128,23 @@
   box-shadow: -10px 0 30px rgba(0, 0, 0, 0.35);
 
   /* mirrored stepped shape (steps on the left edge of the panel) */
-  clip-path: polygon(
-    100% 0,
-    /* top-right */ 0% 0,
-    /* top-left */ 0% 20%,
-    /* step in */ 20% 20%,
-    20% 40%,
-    40% 40%,
-    40% 60%,
-    60% 60%,
-    60% 80%,
-    80% 80%,
-    80% 100%,
-    100% 100% /* bottom-right */
-  );
+  clip-path: polygon(100% 0,
+      /* top-right */
+      0% 0,
+      /* top-left */
+      0% 20%,
+      /* step in */
+      20% 20%,
+      20% 40%,
+      40% 40%,
+      40% 60%,
+      60% 60%,
+      60% 80%,
+      80% 80%,
+      80% 100%,
+      100% 100%
+      /* bottom-right */
+    );
 
   display: none;
   flex-direction: column;
@@ -162,7 +182,8 @@
   display: flex;
   flex: 1;
   align-items: flex-start;
-  justify-content: flex-end; /* push list to right */
+  justify-content: flex-end;
+  /* push list to right */
 }
 
 /* List aligned to right edge */
@@ -174,8 +195,10 @@
   display: flex;
   flex-direction: column;
   gap: 22px;
-  align-items: flex-end; /* right align items */
-  padding-right: 28px; /* distance from right edge */
+  align-items: flex-end;
+  /* right align items */
+  padding-right: 28px;
+  /* distance from right edge */
 }
 
 .mobile_nav li a {
@@ -198,10 +221,12 @@
   .mobile_menu {
     width: 92%;
   }
+
   .mobile_nav ul {
     gap: 18px;
     padding-right: 18px;
   }
+
   .mobile_nav li a {
     font-size: 18px;
   }
@@ -288,6 +313,7 @@
 
     h2 {
       // font-family: Brockmann;
+      font-family: var(--font-heading), sans-serif;
       font-weight: 500;
       font-size: clamp(40px, 4vw, 80px);
       line-height: 130%;
@@ -346,6 +372,7 @@
 
       h2 {
         // font-family: Brockmann;
+        font-family: var(--font-heading), sans-serif;
         font-weight: 500;
         font-size: 18px;
         line-height: 100%;
@@ -356,9 +383,9 @@
       div {
         display: flex;
         flex-direction: column;
-        gap: 10px;
+        gap: 20px;
 
-        p {
+        .navigation {
           // font-family: Brockmann;
           font-weight: 500;
           font-size: 14px;
@@ -366,6 +393,11 @@
           letter-spacing: -2%;
           color: #9b9b9c;
           cursor: pointer;
+          transition: color .2s ease-in;
+
+          &:hover {
+            color: #192031;
+          }
         }
       }
     }
@@ -379,6 +411,7 @@
         display: flex;
         flex-direction: column;
         gap: 10px;
+        color: #9B9B9C;
 
         @media screen and (max-width: 768px) {
           align-items: center;
