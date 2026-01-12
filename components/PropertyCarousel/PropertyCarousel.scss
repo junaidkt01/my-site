@@ -2,6 +2,7 @@
   background-color: transparent;
   // background-color: white;
   height: 90dvh;
+  // height: 100%;
   display: flex;
   flex-direction: column;
   gap: 30px;
@@ -50,22 +51,11 @@
       flex: 1;
       min-width: 0;
       overflow: hidden;
-      background-color: #f0f0f0;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
-      transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1),
-        box-shadow 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 
       .property_image {
         transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
-      }
-
-      &:hover {
-        transform: translateY(-4px);
-        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
-
-        .property_image {
-          transform: scale(1.05);
-        }
+        object-fit: cover;
+        // object-fit: contain;
       }
     }
   }
@@ -127,13 +117,13 @@
       @media (max-width: 768px) {
         gap: 20px;
         width: 100%;
-        justify-content: space-between;
+        justify-content: end;
       }
 
       .carousel_slide_count {
         display: flex;
         font-weight: 500;
-        font-size: 16px;
+        font-size: clamp(12px, 4vw, 16px);
         line-height: 180%;
         letter-spacing: 0%;
         color: #01020566;
@@ -208,6 +198,7 @@
     opacity: 0;
     transform: translateY(20px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -218,6 +209,7 @@
   from {
     opacity: 0;
   }
+
   to {
     opacity: 1;
   }
@@ -227,6 +219,7 @@
   from {
     width: 0%;
   }
+
   to {
     width: 100%;
   }

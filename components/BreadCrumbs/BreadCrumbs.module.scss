@@ -6,8 +6,9 @@
 
   h2 {
     // font-family: Brockmann;
+    font-family: var(--font-heading), sans-serif;
     font-weight: 500;
-    font-size: 18px;
+    font-size: clamp(14px, 4vw, 18px);
     line-height: 100%;
     letter-spacing: 0%;
     text-wrap: nowrap;
